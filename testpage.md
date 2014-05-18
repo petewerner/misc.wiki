@@ -135,16 +135,18 @@ all.equal(test, res, check.attributes=F)
 <a name="subset"/>
 ##Subsetting & Selection
 
-Arma indexes start from 0.
+Arma indexes start from, subtract 1 from indexes passed from R to arma, and add 1 to indexes returned from arma to R.
 
 [Subset vector, contiguous](#sub_vec)  
 [Subset vector, non-contiguous](#sub_vec_nc)  
-[Subset mat rows, contiguous](#sub_mat_rows)  
-[Subset mat rows, non-contiguous](#sub_mat_rows_nc)  
+[Subset matrix by rows, contiguous](#sub_mat_rows)  
+[Subset matrix by rows, non-contiguous](#sub_mat_rows_nc)  
+[Subset matrix by columns, contiguous](#sub_mat_cols)  
+[Subset matrix by columns, non-contiguous](#sub_mat_cols_nc)  
 
 
 <a name="sub_vec" />
-###subset vector, contiguous 
+###Subset vector, contiguous 
 ```
 src <- '
 vec v1 = as<vec>(v1in);
@@ -161,7 +163,7 @@ all.equal(test, as.vector(res))
 ```
 
 <a name="sub_vec_nc"/>
-###subset vector, non-contiguous 
+###Subset vector, non-contiguous 
 ```
 src <- '
 vec v1 = as<vec>(v1in);
@@ -178,7 +180,7 @@ all.equal(test, as.vector(res))
 ```
 
 <a name="sub_mat_rows" />
-###Subset matrix rows contiguous 
+###Subset matrix by rows, contiguous 
 ```
 src <- '
 mat m1 = as<mat>(m1in);
@@ -198,7 +200,7 @@ all.equal(test, res)
 ```
 
 <a name="sub_mat_rows_nc" />
-###Subset matrix rows non-contiguous 
+###Subset matrix by rows, non-contiguous 
 ```
 src <- '
 mat m1 = as<mat>(m1in);
@@ -215,3 +217,40 @@ test <- m4[idx,]
 all.equal(test, res)
 ```
 
+<a name="sub_mat_cols"/>
+###Subset matrix by columns, contiguous 
+```
+src <- '
+mat m1 = as<mat>(m1in);
+int from = as<int>(fromin) - 1;
+int to = as<int>(toin) - 1;
+mat s1 = m1.cols(from, to);
+//return(wrap(s1));
+
+mat s2 = m1(span::all, span(from, to));
+return(wrap(s2));
+'
+fn <- cxxfunction(signature(m1in="numeric", fromin="numeric", toin="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(m1, 2, 3)
+test <- m1[,2:3]
+all.equal(test, res)
+```
+
+<a name="sub_mat_cols_nc"/>
+###Subset matrix by columns, non-contiguous 
+```
+src <- '
+mat m1 = as<mat>(m1in);
+uvec idx = as<uvec>(idxin) - 1;
+mat s1 = m1.cols(idx);
+return(wrap(s1));
+'
+fn <- cxxfunction(signature(m1in="numeric", idxin="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+m4 <- matrix(1:30, nr=3)
+idx <- sample.int(ncol(m4), 5)
+res <- fn(m4, idx)
+test <- m4[,idx]
+all.equal(test, res)
+```
