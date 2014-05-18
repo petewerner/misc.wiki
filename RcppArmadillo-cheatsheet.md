@@ -10,6 +10,7 @@ You might also enjoy [the arma documentation](http://arma.sourceforge.net/docs.h
 
 There is also an excellent book [Seamless R and C++ Integration with Rcpp](http://www.amazon.com/gp/product/1461468671/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=1461468671&linkCode=as2&tag=shiftingsan02-20&linkId=ODTBQGGQBZB2XUUM)
 
+Any corrections or additions are most welcome.
 
 ## Contents
 [Common Header](#common)  
