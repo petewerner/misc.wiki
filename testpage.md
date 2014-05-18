@@ -4,6 +4,7 @@ hi
 [Common Header](#common)  
 [rbind & cbind type operations](#create)  
 [Subsetting & Selection](#subset)  
+[Some common operations](#common_ops)  
 
 <a name="common"/>
 ## Common Header
@@ -143,7 +144,8 @@ Arma indexes start from, subtract 1 from indexes passed from R to arma, and add 
 [Subset matrix by rows, non-contiguous](#sub_mat_rows_nc)  
 [Subset matrix by columns, contiguous](#sub_mat_cols)  
 [Subset matrix by columns, non-contiguous](#sub_mat_cols_nc)  
-
+[Subset matrix by row & column, contiguous](#sub_mat_rc)  
+[Subset matrix by row & column, non-contiguous](#sub_mat_rc_nc)
 
 <a name="sub_vec" />
 ###Subset vector, contiguous 
@@ -252,5 +254,161 @@ m4 <- matrix(1:30, nr=3)
 idx <- sample.int(ncol(m4), 5)
 res <- fn(m4, idx)
 test <- m4[,idx]
+all.equal(test, res)
+```
+
+<a name="sub_mat_rc"/>
+###Subset matrix by row & column, contiguous 
+```
+src <- '
+mat m1 = as<mat>(m1in);
+int row_from = as<int>(row_fromin) - 1;
+int row_to = as<int>(row_toin) - 1;
+int col_from = as<int>(col_fromin) - 1;
+int col_to = as<int>(col_toin) - 1;
+
+mat s1 = m1.submat(row_from, col_from, row_to, col_to);
+//return(wrap(s1));
+
+mat s2 = m1(span(row_from, row_to), span(col_from, col_to));
+return(wrap(s2));
+'
+fn <- cxxfunction(signature(m1in="numeric", row_fromin="numeric", row_toin="numeric",
+col_fromin="numeric", col_toin="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+m4 <- matrix(1:100, nr=10)
+res <- fn(m4, 2, 5, 6, 9)
+test <- m4[2:5, 6:9]
+all.equal(test, res)
+```
+
+<a name="sub_mat_rc_nc"/>
+###Subset matrix by row & column, non-contiguous 
+```
+src <- '
+mat m1 = as<mat>(m1in);
+uvec rowidx = as<uvec>(rowidx_in) - 1;
+uvec colidx = as<uvec>(colidx_in) - 1;
+
+mat s1 = m1.submat(rowidx, colidx);
+return(wrap(s1));
+'
+fn <- cxxfunction(signature(m1in="numeric", rowidx_in="numeric", colidx_in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+m4 <- matrix(1:100, nr=10)
+rows = sample.int(nrow(m4), 3);
+cols = sample.int(ncol(m4), 3);
+res <- fn(m4, rows, cols)
+test <- m4[rows, cols]
+all.equal(test, res)
+```
+
+<a name='common_ops'/>
+##Some common operations
+
+[rep](#rep)  
+[diag](#diag)  
+[bdiag](#bdiag)  
+[inverse](#inverse)  
+[crossprod one matrix](#crossprod)  
+[crossprod two matrix](#crossprod_two)  
+
+<a name="rep" />
+###rep
+```
+src <- '
+double what = as<double>(whatin);
+int n = as<int>(nin);
+vec v(n);
+v.fill(what);
+return(wrap(v));
+'
+fn <- cxxfunction(signature(whatin="numeric", nin="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(pi, 10)
+test <- rep(pi, 10)
+all.equal(test, as.vector(res))
+```
+
+<a name="diag"/>
+###diag
+```
+src <- '
+vec v1 = as<vec>(v1in);
+
+mat m1 = diagmat(v1);
+return(wrap(m1));
+'
+fn <- cxxfunction(signature(v1in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(v1)
+test <- diag(v1)
+all.equal(test, res)
+```
+
+<a name="bdiag"/>
+###block diag/bdiag
+```
+src <- '
+vec v1 = as<vec>(v1in);
+vec v2 = as<vec>(v2in);
+
+mat m1 = diagmat(join_cols(v1, v2));
+return(wrap(m1));
+'
+fn <- cxxfunction(signature(v1in="numeric", v2in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(v1, v2)
+test <- diag(c(v1, v2))
+all.equal(test, res)
+```
+
+<a name="inverse" />
+###inverse
+There is also pinv() for the pseudo-inverse
+```
+src <- '
+mat m1 = as<mat>(m1in);
+//return(wrap(m1.i()));
+
+mat m2 = inv(m1);
+return(wrap(m2));
+'
+fn <- cxxfunction(signature(m1in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+m3 <- matrix(runif(16), nr=4)
+res <- fn(m3)
+test <- solve(m3)
+all.equal(test, res)
+```
+
+<a name="crossprod" />
+###crossprod one matrix
+```
+src <- '
+mat m1 = as<mat>(m1in);
+mat cp = trans(m1) * m1;
+return(wrap(cp));
+'
+fn <- cxxfunction(signature(m1in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(m1)
+test <- crossprod(m1)
+all.equal(test, res)
+```
+
+<a name="crossprod_two" />
+###crossprod two matrix
+```
+src <- '
+mat m1 = as<mat>(m1in);
+mat m2 = as<mat>(m2in);
+mat cp = trans(m1) * m2;
+return(wrap(cp));
+'
+fn <- cxxfunction(signature(m1in="numeric", m2in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(m1, m2)
+test <- crossprod(m1, m2)
 all.equal(test, res)
 ```
