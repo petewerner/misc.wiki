@@ -2,6 +2,15 @@ Hi there
 
 I have been using RcppArmadillo more and more frequently, so thought I would make a cheatsheet/cookbook type reference that translates common R operations into equivalent arma code.
 
+You will need the [common header](#common) to compile and run the examples. Just copy and paste it into R before running any of the examples. This only needs to be done when you first start.
+
+The functions are all pretty basic and not particularly robust. In particular they do not do any bounds or sanity checking. 
+
+You might also enjoy [the arma documentation](http://arma.sourceforge.net/docs.html), in particular the [matlab/octave syntax conversion example](http://arma.sourceforge.net/docs.html#syntax).
+
+There is also an excellent book [Seamless R and C++ Integration with Rcpp](http://www.amazon.com/gp/product/1461468671/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=1461468671&linkCode=as2&tag=shiftingsan02-20&linkId=ODTBQGGQBZB2XUUM)
+
+
 ## Contents
 [Common Header](#common)  
 [rbind & cbind type operations](#create)  
@@ -501,3 +510,5 @@ res <- fn(1:100, 10, 10)
 test <- matrix(1:100, nr=10, nc=10)
 all.equal(test, res)
 ```
+
+That's it for now!
