@@ -312,6 +312,11 @@ all.equal(test, res)
 [inverse](#inverse)  
 [crossprod one matrix](#crossprod)  
 [crossprod two matrix](#crossprod_two)  
+[tcrossprod one matrix](#tcrossprod)  
+[tcrossprod two matrix](#tcrossprod_two)  
+[determinant](#det)  
+[as.vector, matrix to vector](#mat_to_vec)  
+[vector to matrix](#vec_to_mat)  
 
 <a name="rep" />
 ###rep
@@ -410,5 +415,87 @@ fn <- cxxfunction(signature(m1in="numeric", m2in="numeric"), src, plugin='RcppAr
 
 res <- fn(m1, m2)
 test <- crossprod(m1, m2)
+all.equal(test, res)
+```
+
+<a name="trcrossprod" />
+###tcrossprod one matrix
+```
+src <- '
+mat m1 = as<mat>(m1in);
+mat tcp = m1 * trans(m1);
+return(wrap(tcp));
+'
+fn <- cxxfunction(signature(m1in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(m1)
+test <- tcrossprod(m1)
+all.equal(test, res)
+```
+
+<a name="tcrossprod_two"/>
+###tcrossprod two matrix
+```
+src <- '
+mat m1 = as<mat>(m1in);
+mat m2 = as<mat>(m2in);
+mat tcp = m1 * trans(m2);
+return(wrap(tcp));
+'
+fn <- cxxfunction(signature(m1in="numeric", m2in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(m1, m2)
+test <- tcrossprod(m1, m2)
+all.equal(test, res)
+```
+
+<a name="det" />
+###determinant
+```
+src <- '
+mat m1 = as<mat>(m1in);
+double val, sign;
+log_det(val, sign, m1);
+return(List::create(Named("modulus")=val, Named("sign") = sign));
+'
+fn <- cxxfunction(signature(m1in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+m3 <- matrix(runif(16), nr=4)
+res <- unlist(fn(m3))
+test <- unlist(determinant(m3))
+all.equal(test, res)
+```
+
+<a name="mat_to_vec" />
+###as.vector, matrix to vector
+```
+src <- '
+mat m1 = as<mat>(m1in);
+vec v = vectorise(m1);
+return(wrap(v));
+'
+fn <- cxxfunction(signature(m1in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(m1) #n x 1 matrix
+test <- as.vector(m1)
+all.equal(test, as.vector(res))
+```
+
+<a name="vec_to_mat"/>
+###vector to matrix
+```
+src <- '
+vec v1 = as<vec>(v1in);
+int nrow = as<int>(nrow_in);
+int ncol = as<int>(ncol_in);
+mat m1;
+m1.insert_cols(0, v1);
+m1.reshape(nrow, ncol);
+return(wrap(m1));
+'
+fn <- cxxfunction(signature(v1in="numeric", nrow_in="numeric", ncol_in="numeric"), src, plugin='RcppArmadillo', rcpp_inc)
+
+res <- fn(1:100, 10, 10)
+test <- matrix(1:100, nr=10, nc=10)
 all.equal(test, res)
 ```
