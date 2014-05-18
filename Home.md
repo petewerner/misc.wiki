@@ -1,1 +1,1 @@
-You probably want to visit the [RcppArmadillo cheatsheet](RcppArmadillo-cheatsheet)
+You probably are looking for the [RcppArmadillo cheatsheet](RcppArmadillo-cheatsheet)
