@@ -1,4 +1,6 @@
-hi
+Hi there
+
+I have been using RcppArmadillo more and more frequently, so thought I would make a cheatsheet/cookbook type reference that translates common R operations into equivalent arma code.
 
 ## Contents
 [Common Header](#common)  
