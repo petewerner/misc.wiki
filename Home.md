@@ -1,1 +1,1 @@
-test1
+You probably want to visit the [RcppArmadillo cheatsheet](RcppArmadillo-cheatsheet)
