@@ -148,7 +148,7 @@ all.equal(test, res, check.attributes=F)
 <a name="subset"/>
 ##Subsetting & Selection
 
-Arma indexes start from, subtract 1 from indexes passed from R to arma, and add 1 to indexes returned from arma to R.
+Arma indexes start from 0, subtract 1 from indexes passed from R to arma, and add 1 to indexes returned from arma to R.
 
 [Subset vector, contiguous](#sub_vec)  
 [Subset vector, non-contiguous](#sub_vec_nc)  
