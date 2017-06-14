@@ -19,9 +19,12 @@ Any corrections or additions are most welcome.
 [Some common operations](#common_ops)  
 
 <a name="common"/>
+
 ## Common Header
+
 Run this before any of the examples
-```
+
+```R
 library('Rcpp')
 library('inline')
 
@@ -37,16 +40,20 @@ v2 <- 11:20
 ```
 
 <a name="create"/>
+
 ## rbind & cbind type operations
-[rbind matrix] (#rbind_mat)  
-[cbind matrix] (#cbind_mat)  
-[c() vectors] (#c_vec)  
+
+[rbind matrix](#rbind_mat)  
+[cbind matrix](#cbind_mat)  
+[c() vectors](#c_vec)  
 [cbind vectors to a matrix](#cbind_vec_mat)  
 [rbind vectors to a matrix](#rbind_vec_mat)
 
 <a name="rbind_mat"/>
-###rbind w/matrix
-```
+
+### rbind w/matrix
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 mat m2 = as<mat>(m2in);
@@ -61,9 +68,10 @@ all.equal(test, res)
 ```
 
 <a name="cbind_mat"/>
-###cbind w/matrix
 
-```
+### cbind w/matrix
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 mat m2 = as<mat>(m2in);
@@ -78,8 +86,10 @@ all.equal(test, res)
 ```
 
 <a name="c_vec"/>
-###join two vectors, c()
-```
+
+### join two vectors, c()
+
+```R
 src <- '
 vec v1 = as<vec>(v1in);
 vec v2 = as<vec>(v2in);
@@ -95,8 +105,10 @@ all.equal(test, as.vector(res))
 ```
 
 <a name="cbind_vec_mat" />
-###cbind vectors to a matrix
-```
+
+### cbind vectors to a matrix
+
+```R
 src <- '
 vec v1 = as<vec>(v1in);
 vec v2 = as<vec>(v2in);
@@ -120,8 +132,10 @@ all.equal(test, res, check.attributes=F)
 ```
 
 <a name="rbind_vec_mat" />
-###rbind vectors to a matrix
-```
+
+### rbind vectors to a matrix
+
+```R
 src <- '
 vec v1 = as<vec>(v1in);
 vec v2 = as<vec>(v2in);
@@ -146,7 +160,8 @@ all.equal(test, res, check.attributes=F)
 ```
 
 <a name="subset"/>
-##Subsetting & Selection
+
+## Subsetting & Selection
 
 Arma indexes start from 0, subtract 1 from indexes passed from R to arma, and add 1 to indexes returned from arma to R.
 
@@ -160,8 +175,10 @@ Arma indexes start from 0, subtract 1 from indexes passed from R to arma, and ad
 [Subset matrix by row & column, non-contiguous](#sub_mat_rc_nc)
 
 <a name="sub_vec" />
-###Subset vector, contiguous 
-```
+
+### Subset vector, contiguous 
+
+```R
 src <- '
 vec v1 = as<vec>(v1in);
 int from = as<int>(fromin) - 1;
@@ -177,8 +194,10 @@ all.equal(test, as.vector(res))
 ```
 
 <a name="sub_vec_nc"/>
-###Subset vector, non-contiguous 
-```
+
+### Subset vector, non-contiguous 
+
+```R
 src <- '
 vec v1 = as<vec>(v1in);
 uvec idx = as<uvec>(idxin) - 1;
@@ -194,8 +213,10 @@ all.equal(test, as.vector(res))
 ```
 
 <a name="sub_mat_rows" />
-###Subset matrix by rows, contiguous 
-```
+
+### Subset matrix by rows, contiguous 
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 int from = as<int>(fromin) - 1;
@@ -214,8 +235,10 @@ all.equal(test, res)
 ```
 
 <a name="sub_mat_rows_nc" />
-###Subset matrix by rows, non-contiguous 
-```
+
+### Subset matrix by rows, non-contiguous 
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 uvec idx = as<uvec>(idxin) - 1;
@@ -232,8 +255,10 @@ all.equal(test, res)
 ```
 
 <a name="sub_mat_cols"/>
-###Subset matrix by columns, contiguous 
-```
+
+### Subset matrix by columns, contiguous 
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 int from = as<int>(fromin) - 1;
@@ -252,8 +277,10 @@ all.equal(test, res)
 ```
 
 <a name="sub_mat_cols_nc"/>
-###Subset matrix by columns, non-contiguous 
-```
+
+### Subset matrix by columns, non-contiguous 
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 uvec idx = as<uvec>(idxin) - 1;
@@ -270,8 +297,10 @@ all.equal(test, res)
 ```
 
 <a name="sub_mat_rc"/>
-###Subset matrix by row & column, contiguous 
-```
+
+### Subset matrix by row & column, contiguous 
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 int row_from = as<int>(row_fromin) - 1;
@@ -295,8 +324,10 @@ all.equal(test, res)
 ```
 
 <a name="sub_mat_rc_nc"/>
-###Subset matrix by row & column, non-contiguous 
-```
+
+### Subset matrix by row & column, non-contiguous 
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 uvec rowidx = as<uvec>(rowidx_in) - 1;
@@ -316,7 +347,8 @@ all.equal(test, res)
 ```
 
 <a name='common_ops'/>
-##Some common operations
+
+## Some common operations
 
 [rep](#rep)  
 [diag](#diag)  
@@ -331,8 +363,10 @@ all.equal(test, res)
 [vector to matrix](#vec_to_mat)  
 
 <a name="rep" />
-###rep
-```
+
+### rep
+
+```R
 src <- '
 double what = as<double>(whatin);
 int n = as<int>(nin);
@@ -348,8 +382,10 @@ all.equal(test, as.vector(res))
 ```
 
 <a name="diag"/>
-###diag
-```
+
+### diag
+
+```R
 src <- '
 vec v1 = as<vec>(v1in);
 
@@ -364,8 +400,10 @@ all.equal(test, res)
 ```
 
 <a name="bdiag"/>
-###block diag/bdiag
-```
+
+### block diag/bdiag
+
+```R
 src <- '
 vec v1 = as<vec>(v1in);
 vec v2 = as<vec>(v2in);
@@ -381,9 +419,12 @@ all.equal(test, res)
 ```
 
 <a name="inverse" />
-###inverse
+
+### inverse
+
 There is also pinv() for the pseudo-inverse
-```
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 //return(wrap(m1.i()));
@@ -400,8 +441,10 @@ all.equal(test, res)
 ```
 
 <a name="crossprod" />
-###crossprod one matrix
-```
+
+### crossprod one matrix
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 mat cp = trans(m1) * m1;
@@ -415,8 +458,10 @@ all.equal(test, res)
 ```
 
 <a name="crossprod_two" />
-###crossprod two matrix
-```
+
+### crossprod two matrix
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 mat m2 = as<mat>(m2in);
@@ -431,8 +476,10 @@ all.equal(test, res)
 ```
 
 <a name="trcrossprod" />
-###tcrossprod one matrix
-```
+
+### tcrossprod one matrix
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 mat tcp = m1 * trans(m1);
@@ -446,8 +493,10 @@ all.equal(test, res)
 ```
 
 <a name="tcrossprod_two"/>
-###tcrossprod two matrix
-```
+
+### tcrossprod two matrix
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 mat m2 = as<mat>(m2in);
@@ -462,8 +511,10 @@ all.equal(test, res)
 ```
 
 <a name="det" />
-###determinant
-```
+
+### determinant
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 double val, sign;
@@ -479,8 +530,10 @@ all.equal(test, res)
 ```
 
 <a name="mat_to_vec" />
-###as.vector, matrix to vector
-```
+
+### as.vector, matrix to vector
+
+```R
 src <- '
 mat m1 = as<mat>(m1in);
 vec v = vectorise(m1);
@@ -494,8 +547,10 @@ all.equal(test, as.vector(res))
 ```
 
 <a name="vec_to_mat"/>
-###vector to matrix
-```
+
+### vector to matrix
+
+```R
 src <- '
 vec v1 = as<vec>(v1in);
 int nrow = as<int>(nrow_in);
